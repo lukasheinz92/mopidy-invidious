@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mopidy-invidious"
-version = "0.1.0"
+version = "0.1.1"
 description = "Mopidy extension for playing music from a self-hosted Invidious instance"
 readme = "README.md"
 requires-python = ">=3.13"

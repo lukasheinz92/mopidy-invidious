@@ -53,6 +53,12 @@ def test_video_to_track_skips_non_videos():
     assert translator.video_to_track({"type": "video"}) is None
 
 
+def test_video_that_was_a_premiere():
+    released = {**VIDEO, "type": "scheduled", "isUpcoming": False}
+    assert translator.video_to_track(released) == translator.video_to_track(VIDEO)
+    assert translator.video_to_track({**released, "isUpcoming": True}) is None
+
+
 def test_playlist_to_tracks():
     tracks = translator.playlist_to_tracks(PLAYLIST)
     assert [t.track_no for t in tracks] == [1, 2]

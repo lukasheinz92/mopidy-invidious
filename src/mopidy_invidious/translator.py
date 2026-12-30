@@ -50,6 +50,11 @@ def _release_date(published: int | None) -> ReleaseDate | None:
     return ReleaseDate(date.isoformat())
 
 
+# Invidious reports a video that was once announced as a premiere as "scheduled"
+# for good, also long after it came out.
+VIDEO_TYPES = ("video", "livestream", "scheduled")
+
+
 def video_to_track(
     video: dict[str, Any],
     *,
@@ -58,7 +63,9 @@ def video_to_track(
     parse_titles: bool = True,
 ) -> Track | None:
     video_id = video.get("videoId")
-    if not video_id or video.get("type", "video") != "video":
+    if not video_id or video.get("type", "video") not in VIDEO_TYPES:
+        return None
+    if video.get("isUpcoming"):  # nothing to play yet
         return None
 
     author = video.get("author") or ""
